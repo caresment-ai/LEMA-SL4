@@ -1,0 +1,750 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=26mm,top=27mm,bottom=26mm,headheight=15pt,headsep=13pt]{geometry}
+\usepackage{microtype,xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{18324B}
+\definecolor{accent}{HTML}{00635E}
+\usepackage[colorlinks=true,urlcolor=accent,citecolor=accent,linkcolor=accent,
+ pdfauthor={Carmen Esteban},pdftitle={Anchored positive kernels and ball growth on SL(4,Z)},
+ pdfsubject={Preprint in harmonic analysis and operator algebras}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}LEMA\quad\textcolor{accent}{/}\quad D026}
+\fancyhead[R]{\small\itshape Anchored kernels and ball growth}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}PREPRINT\quad\textcolor{accent}{/}\quad DECEMBER 2026}
+\fancyfoot[R]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\newcommand{\sect}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+\newcommand{\lead}[1]{\par\medskip\noindent\textbf{\color{accent}#1.}\enspace}
+\newtheoremstyle{named}{8pt}{7pt}{\itshape}{}{\color{ink}\bfseries}{.}{.5em}{}
+\theoremstyle{named}
+\newtheorem{theorem}{Theorem}
+\newtheorem{cor}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\G}{\Gamma}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\Id}{\mathrm I}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\orth}{\mathrm O(4)}
+\newcommand{\ball}[2]{B_{#1}(#2)}
+\newcommand{\act}{\mathcal A}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\page}{\newpage}
+\raggedbottom
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.2em}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}
+\begin{document}
+\thispagestyle{first}
+\noindent{\color{accent}\sffamily\bfseries LEMA\quad / \quad RESEARCH ARTICLE}
+\par\smallskip\noindent{\color{ink}\LARGE\bfseries
+Anchored positive kernels and\\[3pt] ball growth on $\SL_4(\Z)$\par}
+\medskip\noindent{\large Carmen Esteban}\quad\href{https://orcid.org/0009-0009-8062-5492}{\small ORCID 0009-0009-8062-5492}
+\par\smallskip\noindent\small{\href{https://doi.org/10.5281/zenodo.25434177}{doi:10.5281/zenodo.25434177}\quad / \quad Preprint, December 2026}\normalsize
+\par\medskip\noindent{\color{accent}\rule{\linewidth}{0.65pt}}\par
+\smallskip
+\noindent\textbf{Abstract.}
+For discrete subgroups of $\SL_3(\R)$, Lai and Liu combine a family
+of positive kernels with an exponential upper bound on the sizes of
+sublevel sets. We prove that these two conditions are incompatible on
+$\SL_4(\Z)$, even for functions defined only on the integer group.
+Two pairs of lists of shears force slower growth than the count permits.
+An averaging argument and a return estimate transfer this obstruction
+to the lattice. In particular, the associated Fej\'er means have
+nonsummable tails. The obstruction concerns a sufficient criterion for
+approximation. Section~10 specifies the scope of the Lean verification.
+
+\sect{The obstruction}
+Put $\G=\SL_4(\Z)$ and $G=\SL_4(\R)$. On a group $H$ let
+$\psi:H\to[0,\infty)$ satisfy $\psi(e)=0$ and $\psi(g^{-1})=\psi(g)$.
+Write $\ell(x,y)=\psi(x^{-1}y)$. We call $\psi$ \emph{admissible} if
+there are real symmetric positive semidefinite kernels $k_x$ on $H$,
+one for each anchor $x$, such that for every $a,x,y,z\in H$,
+\begin{equation}\label{ker}
+\begin{aligned}
+ k_{ax}(ay,az)&=k_x(y,z), & k_x(y,y)&=\ell(x,y),\\
+ k_x(y,z)-k_y(x,z)&=\ell(x,z)-\ell(y,z).
+\end{aligned}
+\end{equation}
+Positivity means positivity of the Gram matrix on every finite list,
+allowing repetitions. No triangle inequality is assumed.
+Write $\ball{\psi}{R}=\{g\in H:\psi(g)\le R\}$.
+
+\begin{theorem}\label{main}
+If $\psi$ is admissible on $\G$, there are no $b\in\R$ and $c\ge0$ with
+\begin{equation}\label{bound}
+ \#\ball{\psi}{R}\le \exp(cR+b)\qquad\text{for all } R\ge0.
+\end{equation}
+In particular $\sum_{\gamma\in\G}\exp(-a\psi(\gamma))=\infty$ for every $a>0$.
+\end{theorem}
+\noindent
+A count bound always means the same bound for every finite subset
+of the ball. If the series had a finite value $M$, it would
+give \eqref{bound} with $c=a$ and $b=\log M$.
+The theorem requires neither an extension of $\psi$ to $G$ nor
+invariance under any extra symmetries.
+
+\begin{cor}\label{subgroup}
+The conclusion holds on every discrete group containing a copy of $\G$,
+in particular on $\SL_d(\Z)$ for $d\ge4$.
+\end{cor}
+\begin{proof}
+Restrict $\psi$ and all three arguments of $k$ to the subgroup. Positivity,
+\eqref{ker} and any ball bound restrict as well. Use the embedding
+$g\mapsto\diag(g,\Id_{d-4})$ for $d>4$.
+\end{proof}
+
+\page
+\sect{Why a counting estimate matters}
+Lai and Liu \cite[Proposition 2.1]{LL} show that \eqref{ker} and positivity
+suffice for complete contractivity of the Fourier multipliers with symbols
+$e^{-\zeta\psi}$ on $L^4(\mathrm{VN}(H))$ when
+$\operatorname{Re}\zeta\ge0$ and
+$|\operatorname{Im}\zeta|\le\sqrt3\,\operatorname{Re}\zeta$.
+Their construction in dimension three also gives an exponential
+count on discrete subgroups \cite[Theorem 3.1 and Lemma 4.1]{LL}.
+Theorem~\ref{main} rules out this conjunction in dimension four.
+
+The distinction matters even for elementary examples. On $\G$ let
+$\psi(g)=\mathbf 1_{g\ne e}$. If $(e_x)$ is the standard orthonormal
+basis of $\ell^2(\G)$, then
+$k_x(y,z)=\langle e_y-e_x,e_z-e_x\rangle/2$
+is positive. Expanding the inner product gives
+$2k_x(y,z)=\ell(x,y)+\ell(x,z)-\ell(y,z)$, which implies \eqref{ker}.
+The unit ball is the whole group.
+
+Our result leaves the operator space approximation property and the
+completely bounded and completely contractive approximation properties
+on $\G$ at $p=4$ undecided. For context, the upper exclusion range of
+\cite[Theorem 1.1]{dLdS} has $p>2+2/(n-2)$ and matrix size at least
+$2n-3$, with $n\ge3$. At size four this gives $p>4$.
+
+\lead{Proof strategy}
+We first work on $G$ with two symmetries. The following inequality
+turns the ranks of certain matrix differences into a growth recurrence.
+We then induce kernels from $\G$ to $G$. Averaging changes the function
+even on $\G$, so a separate counting argument is needed.
+
+\begin{lemma}[Two lists]\label{lists}
+Let $A,B$ be lists of size $n\ge1$. Write
+$D_A=\sum_{x,y\in A}\ell(x,y)$, define $D_B$ similarly and put
+$S=\sum_{x\in A,u\in B}\ell(x,u)$. Then $3(D_A+D_B)\le8S$.
+If distinct positions in each list have distance at least $s$ and
+every cross distance is at most $r$, then
+\begin{equation}\label{cross}
+ 3(n-1)s\le4nr .
+\end{equation}
+\end{lemma}
+\begin{proof}
+All pairs are ordered, including equal positions. For $x,y\in A$, give weight $2$ to each position
+of $B$ and weight $-n$ to $y$ in the form for $k_x$. Positivity gives
+\[
+ 0\le 4\sum_{u,v\in B}k_x(u,v)-4n\sum_{u\in B}k_x(y,u)+n^2\ell(x,y).
+\]
+By symmetry and \eqref{ker},
+$k_x(y,u)=k_u(x,y)+\ell(x,y)-\ell(y,u)$.
+Substitute and sum over $x,y\in A$. With
+$K(A,B)=\sum_{x\in A}\sum_{u,v\in B}k_x(u,v)$ we get
+\[
+ 3n^2D_A+4nK(B,A)\le4n^2S+4nK(A,B).
+\]
+Interchange $A,B$ and add. The kernel terms cancel. Now use
+$D_A+D_B\ge 2n(n-1)s$ and $S\le n^2r$.
+\end{proof}
+
+\page
+\sect{Two symmetries on the real group}
+\begin{prop}\label{real}
+Suppose $F$ is admissible on $G$ and, for $Q\in\orth$ and $g\in G$,
+\begin{equation}\label{sym}
+ F(QgQ^{\tr})=F(g),\qquad F(g^{\tr})=F(g).
+\end{equation}
+Then $F|_\G$ cannot satisfy \eqref{bound}.
+\end{prop}
+We prove the proposition in this section and the next. The only
+additional assumptions on $F$ are the two symmetries \eqref{sym}.
+
+\lead{Products}
+For any admissible function let $a=\ell(x,z)$, $b=\ell(y,z)$ and
+$c=\ell(x,y)$. Use the weights $(-r,1)$ at $(y,z)$ in $k_x$, and
+$(r,1)$ at $(x,z)$ in $k_y$. Adding and using \eqref{ker} yields
+\begin{equation}\label{quad}
+ 2r(a-b)\le 2r^2c+a+b .
+\end{equation}
+At $r=1$ we get $a\le3b+2c$. At $r=1001$ the coefficients of $b,c$
+are $2003/2001$ and $2\cdot1001^2/2001$, respectively.
+Take $(x,y,z)=(e,X,XY)$ and also interchange $x,z$. Thus
+\[
+ F(XY)\le3(F(X)+F(Y)),\qquad
+ F(XY)\le 1.001 F(X)+1002 F(Y),
+\]
+and the coefficients in the second bound can be exchanged.
+Applying that bound twice, keeping the small coefficient on $X$, gives
+\begin{equation}\label{sandwich}
+ F(AXB)\le 1.01 F(X)+2000(F(A)+F(B)).
+\end{equation}
+In particular, if $XP=PY$ for a fixed invertible real matrix $P$,
+then $F(X)\le1.01 F(Y)+C_P$. For $\det P>0$ scale $P$ to determinant one
+and apply \eqref{sandwich}. For $\det P<0$, let $J=\diag(-1,1,1,1)$.
+Apply the positive case to $(JXJ)(JP)=(JP)Y$ and use \eqref{sym}.
+
+\lead{Shears}
+For a real $2$ by $2$ block $W$, put
+\[
+ U(W)=\begin{pmatrix}\Id_2&W\\0&\Id_2\end{pmatrix},\quad
+ H(s,t)=U(\diag(s,t)),\quad L(s,t)=H(s,t)^{\tr}.
+\]
+Define $A(t)=F(H(t,0))$ and $B(t)=F(H(t,t))$. We claim that
+\begin{equation}\label{spread}
+ A(s)\le6A(t)\qquad(t>0,\ |s|\le t).
+\end{equation}
+Set $u=s/(2t)$ and $v=\sqrt{1-u^2}$. Choose rotations $R_\pm$ with
+first columns $(u,\pm v)^{\tr}$. Conjugate $H(t,0)$ by
+$\diag(R_\pm,\Id_2)$. The resulting upper right blocks have first
+columns $(ut,\pm vt)^{\tr}$ and zero second columns. Since
+$U(W)U(W')=U(W+W')$, the product is $H(s,0)$. Both factors cost $A(t)$
+by \eqref{sym}. The first product bound proves \eqref{spread}.
+Transposition and simultaneous permutation of the two channels
+give the same estimate for $L(s,0)$ and $L(0,s)$.
+
+\page
+\sect{From rank to scale}
+Take $n=100$ and integer $t\ge1$. We use Lemma~\ref{lists} twice.
+In each use we bound all internal quotients $X$ of distinct positions
+and all cross quotients $Y$ by
+\begin{equation}\label{template}
+ f(t)\le1.021 F(X)+C,\qquad F(Y)\le1.01g(t)+C'.
+\end{equation}
+Here a quotient of $x,y$ means $x^{-1}y$. Constants can depend on
+$F$ and $n$. There are finitely many indices, so costs of fixed changes
+of basis are uniformly bounded in the indices, independently of $t$.
+
+\lead{First pair of lists}
+The goal is to bound $B(t)$ in terms of $A(t)$, so take $(f,g)=(B,A)$. Put $N=n!$ and, for $1\le i\le n$, use
+\[
+ D_i=\begin{pmatrix}i&0\\0&N/i\end{pmatrix},\qquad
+ E_i=\begin{pmatrix}0&i\\N/i&0\end{pmatrix}.
+\]
+The two lists are $U(tD_i)$ and $U(tE_i)$. A quotient has the form
+$U(tW)$ for a difference of blocks. Within either list, $W$ is invertible
+for distinct indices. With $P=\diag(\Id_2,W)$ we have
+$H(t,t)P=PU(tW)$, giving the first inequality of \eqref{template}.
+
+Across the lists write $W=E_j-D_i=\left(\begin{smallmatrix}a&b\\ c&d\end{smallmatrix}\right)$.
+Then $a=-i\ne0$ and $ad=bc=N$. Direct multiplication gives
+\[
+ U(tW)P=PH(t,0),\qquad
+ P=\diag\left(\begin{pmatrix}a&0\\c&1\end{pmatrix},
+               \begin{pmatrix}1&-b\\0&a\end{pmatrix}\right).
+\]
+This gives the second bound by the fixed change of basis estimate.
+
+\lead{Second pair of lists}
+We obtain $(f,g)=(t\mapsto A(t^2),B)$. On the planes with coordinates
+$(1,3)$ and $(2,4)$, respectively, use
+$P_i=V_i\oplus\Id_2$, $Q_i=\Id_2\oplus V_i$, where
+\[
+ V_i=\begin{pmatrix}1&t\\i&1+it\end{pmatrix},\qquad 0\le i<n.
+\]
+Write $l(u)=\left(\begin{smallmatrix}1&0\\u&1\end{smallmatrix}\right)$.
+For $d=j-i\ne0$, the active plane of an internal quotient satisfies
+\[
+ V_i^{-1}V_j=\begin{pmatrix}1-td&-t^2d\\d&1+td\end{pmatrix},\qquad
+ l(1/t)V_i^{-1}V_j l(-1/t)=\begin{pmatrix}1&-dt^2\\0&1\end{pmatrix}.
+\]
+Move the active plane to the first channel by permutation if needed.
+The two variable factors each cost at most $6A(1)$ by \eqref{spread}.
+Use \eqref{sandwich} and then $H(t^2,0)P=PH(-dt^2,0)$ with
+$P=\diag(1,1,-d,1)$. The resulting coefficient is $1.01^2<1.021$.
+
+Finally $P_i^{-1}Q_j=L(0,j)H(-t,t)L(-i,0)$. The outside factors are
+fixed, and $JH(t,t)J=H(-t,t)$. This proves the cross bound
+by \eqref{sandwich} and \eqref{sym}.
+
+\page
+\lead{The strict inequality}
+Apply \eqref{cross} with $s=(f(t)-C)/1.021$ and $r=1.01g(t)+C'$.
+Since
+\[
+ \frac{400}{297}\cdot\frac{1021}{1000}\cdot\frac{101}{100}
+ =\frac{103121}{74250}<\frac75 ,
+\]
+we have $B(t)\le(7/5)A(t)+C_1$ and $A(t^2)\le(7/5)B(t)+C_2$.
+As $49/25<199/100$ and $A\ge0$, there is $C_3\ge0$ such that
+\begin{equation}\label{rec}
+ A(t^2)\le(199/100)A(t)+C_3 .
+\end{equation}
+The crucial point is that squaring doubles the logarithm, while the
+coefficient in \eqref{rec} is strictly below two.
+
+\begin{proof}[Conclusion of Proposition~\ref{real}]
+The $t$ distinct integral matrices $H(i,0)$ for $0\le i<t$ cost at most
+$6A(t)$ by \eqref{spread}. Under \eqref{bound},
+$\log t\le D(t)=6cA(t)+b$. By \eqref{rec}, for $\rho=199/100$ we have
+$D(t^2)\le\rho D(t)+C_0$ with $C_0$ fixed. Set $E=D+2|C_0|$.
+Then $E(t)\ge\log t$ and $E(t^2)\le\rho E(t)$.
+For every integer $m\ge0$ we have
+$(1+m/200)\log t\le E(t)$. Indeed the base case is immediate.
+Apply the induction hypothesis at $t^2$ and use
+$2(1+m/200)\ge\rho(1+(m+1)/200)$. At $t=2$ the left side tends
+to infinity, a contradiction.
+\end{proof}
+
+\sect{Induction from the integer lattice}
+Assume now that $\psi$ is admissible on $\G$. We will construct a
+possibly different function $F$ admissible on $G$ satisfying \eqref{sym}.
+
+\lead{The lattice input}
+Equip $G$ with Haar measure $m$, invariant on both sides by unimodularity.
+Take a Borel fundamental domain $D$ for $\G\backslash G$, normalize
+$m(D)=1$ and denote by $\chi$ and $r$ the unique maps with
+\[
+ x=\chi(x)r(x),\qquad \chi(x)\in\G,\quad r(x)\in D.
+\]
+We need a choice of $D$ and a finite symmetric generating set of $\G$
+with word length $|\cdot|_S$ such that
+\begin{equation}\label{input}
+ \int_D |\chi(xg)|_S^2\dd m(x)<\infty\qquad(g\in G).
+\end{equation}
+Section~9 gives a second proof of this estimate. The group $\G$ is a lattice in $G$
+\cite{Th}, irreducible since the ambient group is simple modulo its
+finite centre, of real rank three. Apply the result attributed to
+Shalom in \cite[Definition 8.2 and the following paragraph]{BFGM}
+with exponent two. That reference uses $G/\G$. Invert its representatives.
+Indeed $xg=a y$ becomes $g^{-1}x^{-1}=y^{-1}a^{-1}$, so its selector
+returns $a$. Inversion preserves $m$. If representatives are initially
+chosen almost everywhere, local sections of the covering and a countable
+base supply a Borel choice on exceptional classes. For fixed $g$ the
+change affects only a null set and a translate of a null set.
+
+\page
+\lead{The action and its moment}
+The fibres of $\chi$ are the Borel sets $aD$ for $a\in\G$.
+As $\G$ is countable, $\chi$ and $r$ are Borel. On $(D,\nu)$,
+where $\nu=m|_D$, set
+\[
+ T_g x=r(xg),\qquad \beta(g,x)=\chi(xg).
+\]
+Since $r(ax)=r(x)$ for $a\in\G$, $T_hT_g=T_{gh}$ and $T_g^{-1}=T_{g^{-1}}$.
+Uniqueness of representatives gives
+\begin{equation}\label{coc}
+ \beta(gh,x)=\beta(g,x)\beta(h,T_g x).
+\end{equation}
+For a Borel $B\subset D$, let $A=r^{-1}(B)$ and $f(x)=xg$.
+The set $f^{-1}(A)$ is left $\G$-invariant and $D,f^{-1}(D)$ are
+fundamental domains. Cutting an invariant set by either domain gives
+the same measure, by partitioning one domain into its intersections
+with the countably many translates of the other and translating back.
+Thus
+\[
+ \nu(T_g^{-1}B)
+ =m(f^{-1}(A)\cap D)=m(f^{-1}(A)\cap f^{-1}(D))=m(A\cap D)=\nu(B).
+\]
+
+\begin{lemma}\label{moment}
+The second moment $P(g)=\int_D|\beta(g,x)|_S^2\dd\nu(x)$
+is bounded on compact subsets of $G$.
+\end{lemma}
+\begin{proof}
+It is finite by \eqref{input} and measurable by joint measurability and
+integration. By \eqref{coc}, the word triangle inequality and invariance
+of $\nu$, we have $P(gh)\le2(P(g)+P(h))$. Fix compact $K$ and a compact
+neighbourhood $W$ of $e$. On $W\cup KW$ the sets
+\[
+ E_j=\{x\in W\cup KW:\max(P(x),P(x^{-1}))>j\}
+\]
+decrease to the empty set and have finite measure. Choose $j$ with
+$2m(E_j)<m(W)$. For any $g\in K$, take $y\in W$ outside
+$E_j\cup g^{-1}E_j$. Then $P(g)\le2(P(gy)+P(y^{-1}))\le4j$.
+\end{proof}
+
+\lead{The angular variables}
+Let $q=(Q,V)$ have normalized Haar law on $\orth\times\orth$,
+independent of $x\in D$. Write $\mu$ for the resulting probability on
+$\Omega=\orth\times\orth\times D$. Set $\theta(g)=(g^{-1})^{\tr}$ and
+\[
+ \act_q(g)=Q^{\tr}\theta^{\varepsilon} (g) Q,\qquad
+ \varepsilon=\mathbf 1_{\det V<0}.
+\]
+Each $\act_q$ is an automorphism. For $z=(q,x)$ define
+$S_g z=(q,T_{\act_q(g)}x)$ and $C_z(g)=\beta(\act_q(g),x)$.
+Each $S_g$ preserves $\mu$ by Fubini, has inverse $S_{g^{-1}}$ and
+\begin{equation}\label{skew}
+ C_z(gh)=C_z(g)C_{S_g z}(h),\qquad x\act_q(g)=C_z(g)\,r(x\act_q(g)).
+\end{equation}
+The matrices $\act_q(g)$ range over a compact set for fixed $g$.
+Lemma~\ref{moment} gives $\int_\Omega |C_z(g)|_S^2\dd\mu(z)<\infty$.
+
+\page
+\sect{Averaging all three arguments}
+To use \eqref{skew} we need integrability for arbitrary admissible
+$\psi$. It follows from the same positivity estimate that controlled
+the fixed changes of basis.
+
+\begin{lemma}\label{length}
+For $M=\max_{s\in S}\psi(s)$, one has
+$\psi(\gamma)\le2M|\gamma|_S^2$ for all $\gamma\in\G$.
+\end{lemma}
+\begin{proof}
+Induct on the length of a word representing $\gamma$. The empty word
+has cost zero. For a word $s w$, where $w$ has $n$ letters and product
+$u$, use \eqref{quad} at $(e,s,su)$ with $r=n+1$. Then
+\[
+ (2n+1)\psi(su)\le (2n+3)\,2Mn^2+2M(n+1)^2
+ \le (2n+1)\,2M(n+1)^2 .
+\]
+The slack in the second inequality is $2Mn(n+2)$. Take a shortest word.
+\end{proof}
+Hence $\psi(C_z(g))$ is integrable. Taking $r=1$ in \eqref{quad}
+with the middle point $e$ gives
+$\ell(u,v)\le3(\psi(u)+\psi(v))$.
+The two weights $(1,\pm1)$ give
+$2|k_u(v,w)|\le\ell(u,v)+\ell(u,w)$.
+All functions of finitely many $C_z(g)$ are measurable by countability.
+We can therefore put
+\begin{align*}
+ \bar\ell(g,h)&=\int_\Omega \ell(C_z(g),C_z(h))\dd\mu(z),\\
+ K_g(h,u)&=\int_\Omega k_{C_z(g)}(C_z(h),C_z(u))\dd\mu(z),\qquad
+ F(g)=\bar\ell(e,g).
+\end{align*}
+It is essential to use the same $z$ in all three arguments.
+For each finite list and each coefficient vector the form of $K_g$ is
+the integral of nonnegative forms. Symmetry, the diagonal and the
+difference identity pass through the integral. Under simultaneous left
+translation by $a$, \eqref{skew} inserts a common left factor $C_z(a)$.
+It cancels by \eqref{ker} and left invariance of $\ell$. Changing variables
+by $S_a$ proves equivariance and $\bar\ell(g,h)=F(g^{-1}h)$.
+Thus $F$ is admissible and $F(g)=\int\psi(C_z(g))\dd\mu(z)$.
+This use of cocycles is related to the induction procedure of
+\cite[Lemma 2.1]{Jo}.
+
+\lead{Symmetries of the average}
+The involution $\theta$ commutes with orthogonal conjugation.
+Replacing $Q$ by $R^{\tr}Q$ for $R\in\orth$ absorbs
+$g\mapsto RgR^{\tr}$. Replacing $V$ by $JV$ exchanges the two values
+of $\varepsilon$ and absorbs $\theta$. These left translations preserve
+Haar measure and leave the representative $x$ fixed. Consequently
+$F(RgR^{\tr})=F(g)$ and $F(g^{\tr})=F(\theta(g^{-1}))=F(g^{-1})=F(g)$.
+This proves \eqref{sym} without any symmetry hypothesis on $\psi$
+beyond inversion.
+
+\page
+\sect{Transferring the count}
+In general $F|_\G$ need not equal $\psi$. We avoid pointwise comparison
+by counting only cocycle values whose endpoints return to a small set.
+
+\begin{lemma}\label{return}
+There is a measurable $B\subset\Omega$ with $\mu(B)>0$ such that,
+for every $z\in\Omega$, the map $g\mapsto C_z(g)$ is injective on
+$\{g\in\G:S_gz\in B\}$.
+\end{lemma}
+\begin{proof}
+Write $\sigma(q,x)=x$ and $\Delta(X)=\|X-\Id_4\|_{\mathrm F}^2$,
+the sum of squares of the entries of $X-\Id_4$. The law of
+$\sigma$ is a Borel probability on the second countable group $G$.
+Choose a point of its support. By continuity it has an open
+neighbourhood $U$ such that $\Delta(v^{-1}w)<1$ for $v,w\in U$.
+Then $B=\sigma^{-1}(U)$ has positive probability.
+
+Fix $z=(q,x)$. If $C_z(g)=C_z(h)$ and both endpoints lie in $B$,
+the second identity of \eqref{skew} gives
+\[
+ \act_q(g^{-1}h)=\sigma(S_g z)^{-1}\sigma(S_h z).
+\]
+Its $\Delta$ is less than one. Orthogonal conjugation and transposition
+preserve $\Delta$, so either $g^{-1}h$ or its inverse has $\Delta<1$.
+Both have integral entries. An integral matrix with $\Delta<1$ is
+the identity, hence $g=h$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Suppose \eqref{bound} holds. For $R\ge0$, let $E$ be any finite subset
+of $\G$ on which $F\le R$. Put $N=2/\mu(B)$, $H=N(R+1)$ and define
+\[
+ q_g(z)=H\mathbf 1_B(S_g z)-\psi(C_z(g))\qquad(g\in E).
+\]
+By invariance $\int q_g\dd\mu=2(R+1)-F(g)\ge R+1$.
+For fixed $z$ keep just the positive terms. Each costs at most $H$,
+has endpoint in $B$ and gives a value $C_z(g)$ in $\ball{\psi}{H}$.
+These values are pairwise distinct by Lemma~\ref{return}. Consequently
+\[
+ |E|(R+1)\le\int_\Omega \sum_{g\in E}q_g(z)\dd\mu(z)
+ \le H\exp(cH+b).
+\]
+Divide by $R+1$ to obtain $|E|\le N\exp(cNR+cN+b)$.
+This is an exponential ball bound on $F|_\G$, contradicting
+Proposition~\ref{real}.
+\end{proof}
+
+\lead{Quantifiers}
+For every $c\ge0$ and $b\in\R$ some ball contains a finite subset
+larger than $\exp(cR+b)$ at its radius $R$. The proof makes no claim
+of a lower bound at every sufficiently large radius. It also permits
+functions with infinite balls.
+
+\page
+\sect{The tail condition for the Fej\'er means}
+The obstruction occurs at a specific step in the passage to finite
+support. For $a>0$, set $\alpha=2/3$ and use the analytic branch equal
+to one at $w=0$ for $(1-w)^\alpha$. As in \cite[(4.3)--(4.4)]{LL}, put
+\[
+ e^{-ax(1-w)^\alpha}=\sum_{j\ge0}p_j(x)w^j,\qquad
+ F_n(x)=\sum_{j=0}^n\left(1-\frac{j}{n+1}\right)p_j(x)
+ \quad (x\ge0,\ |w|<1).
+\]
+Here $a$ is fixed within a mean. It may be chosen separately for
+each $n$ in the following conclusion.
+
+\begin{cor}\label{tails}
+Let $H$ be a discrete group containing a copy of $\G$ and let $\psi$
+be admissible on $H$. For every finite $B\subset H$, $n\ge1$ and
+real $q>0$,
+\[
+ \sum_{g\in H\setminus B}|F_n(\psi(g))|^q=\infty .
+\]
+The same conclusion holds after changing finitely many values of the
+function on $H$.
+\end{cor}
+
+\begin{proof}
+As in \cite[Lemma 4.2]{LL}, $p_0(x)=e^{-ax}$ and $p_j(x)\ge0$.
+Indeed $1-(1-w)^\alpha$ has nonnegative coefficients by the binomial
+expansion. Exponentiating $ax$ times this series and multiplying by
+$e^{-ax}$ proves both statements. The zeroth weight equals one and
+all other weights are nonnegative. Hence
+\[
+ |F_n(\psi(g))|^q\ge e^{-aq\psi(g)}.
+\]
+Use Corollary~\ref{subgroup} with $aq>0$. Deleting a finite set or
+changing finitely many values cannot restore summability.
+\end{proof}
+
+\lead{What fails}
+In \cite[Lemma 4.3]{LL} the discarded part of the symbol must belong to
+$\ell^1$. The set kept there is a finite union of double cosets of a
+finite subgroup, hence finite. The case $q=1$ above rules out that
+hypothesis for every such set. The assertion concerns the discarded
+part. It does not bound the multiplier norm of an arbitrary truncation
+or exclude different approximants.
+
+\lead{Why dimension four matters}
+For $d\ge5$ a separate argument already rules out admissibility
+together with \eqref{bound} on $\SL_d(\Z)$. With these assumptions,
+\cite[Proposition 2.1, Lemmas 4.2--4.3 and proof of Theorem A]{LL}
+give the following argument with trivial finite subgroup. Indeed the scalar estimates and
+the sector contractions give the same means, and the count makes the
+tail estimate (4.8) valid for large enough $a$. This gives the CCAP
+at $p=4$, contradicting \cite[Theorem 1.1]{dLdS} with $n=4$.
+For $d=4$ that exclusion requires $p>4$. Theorem~\ref{main} works directly.
+\page
+\sect{A second route to the lattice input}
+For clarity we derive \eqref{input} from spectral gap and a comparison of
+metrics. This also identifies precisely the outside inputs for a second
+Lean proof. Here $D_0$ is any Borel transversal for $\G\backslash G$,
+of Haar mass one, and $\nu_0=m|_{D_0}$. Its return cocycle is subject
+to no moment condition. Integrals of left $\G$-invariant functions use
+the quotient probability, realized on $D_0$.
+
+\lead{External facts}
+First, there are a compact $K\subset G$ and $C>0$ such that for every
+bounded left $\G$-invariant Borel function $f:G\to\R$ of mean zero
+there exists $g\in K$ with
+\begin{equation}\label{poincare}
+ \int f(x)^2\dd\nu_0(x)
+ \le C\int |f(xg)-f(x)|^2\dd\nu_0(x).
+\end{equation}
+This is the bounded-function consequence of spectral gap on the
+orthogonal complement of the constants \cite[Definition 8.1 and the
+following paragraph]{BFGM}. Indeed, absence of almost invariant unit
+vectors supplies a compact set on which some displacement is bounded
+below, uniformly over unit vectors. Rescale and square. Inversion
+identifies the left and right quotient conventions.
+
+Second, take $L(x)=d(e,x)$ for a left-invariant Riemannian metric on $G$.
+For a finite symmetric generating set $S$, the comparison theorem of
+Lubotzky, Mozes and Raghunathan \cite[Theorem A]{LMR} gives $A\ge0$ with
+\begin{equation}\label{lmr}
+ |a|_S\le A(1+L(a))\qquad (a\in\G).
+\end{equation}
+Only this direction is needed. The spectral gap approach to moments of
+representatives has a stronger precedent in Maucourant's exponential
+estimate \cite[Theorem 5.3]{dS}. We give the square moment argument.
+
+\lead{A height on the quotient}
+Set $h(x)=\inf_{a\in\G} L(ax)$. This is a finite Borel function by
+countability. It is left $\G$-invariant. Subadditivity gives
+$h(xg)\le h(x)+L(g)$, and applying this to $(xg,g^{-1})$ yields
+$|h(xg)-h(x)|\le L(g)$. Set $h_j=\min(h,j)$ for integers $j\ge0$.
+Apply \eqref{poincare} to $u_j=h_j-\int h_j\dd\nu_0$.
+Clipping does not increase differences. With $R=\sup_{g\in K}L(g)$,
+\[
+ \iint |h_j(x)-h_j(y)|^2\dd\nu_0(x)\dd\nu_0(y)
+ \le 4\int u_j^2\dd\nu_0\le 4 C R^2 .
+\]
+The integrands on the left increase pointwise to $|h(x)-h(y)|^2$.
+Monotone convergence and Fubini give some $y$ with
+$\int |h(x)-h(y)|^2\dd\nu_0(x)<\infty$. Since $h(y)$ is finite and
+$\nu_0$ is a probability, $h$ is square integrable.
+
+\page
+\lead{A measurable change of representatives}
+Write $x=\chi_0(x)r_0(x)$ with $r_0(x)\in D_0$. For an enumeration
+$(a_i)_{i\ge0}$ of $\G$ let
+\[
+ j(y)=\min\{i:L(a_i y)<h(y)+1\},\qquad b(y)=a_{j(y)} .
+\]
+The defining set is nonempty by the infimum property. The event that
+a given index is first is Borel, since only finitely many earlier
+indices must be excluded. Define
+\[
+ \chi(x)=\chi_0(x)b(r_0(x))^{-1},\qquad
+ r(x)=b(r_0(x))r_0(x),\qquad D=\chi^{-1}(e).
+\]
+Then $x=\chi(x)r(x)$ and $\chi(ax)=a\chi(x)$ for $a\in\G$.
+Thus $r(x)$ belongs to $D$, and every orbit meets $D$ exactly once.
+For $x\in D$, $x=r(x)$, hence $L(x)\le h(x)+1$.
+Both $1$ and $h^2$ are left $\G$-invariant. Partitioning the two
+transversals into translated pieces as in Section~5 shows
+\[
+ m(D)=1,\qquad \int_D h^2\dd m=\int_{D_0} h^2\dd m<\infty .
+\]
+
+\lead{A bound for the word cocycle}
+Fix $g\in G$. For $x\in D$, use $\chi(xg)=xg\,r(xg)^{-1}$ and symmetry
+of $L$ to obtain
+\begin{align*}
+ 1+L(\chi(xg))
+ &\le 1+L(x)+L(g)+L(r(xg))\\
+ &\le 3+h(x)+L(g)+h(xg)\\
+ &\le 2\big(h(x)+L(g)+2\big).
+\end{align*}
+Here $h(r(xg))=h(xg)$ since the two points lie in the same orbit.
+By \eqref{lmr} we arrive at the integrable majorant
+\begin{equation}\label{major}
+ |\chi(xg)|_S^2 \le 8 A^2\big(h(x)^2+(L(g)+2)^2\big).
+\end{equation}
+Measurability follows from the countably many Borel fibres of $\chi$.
+This proves \eqref{input} for the new $D$, simultaneously in the sense
+that a single domain works for each fixed $g$. No common integrable
+majorant over the whole ambient group is needed.
+
+\lead{Logical dependencies}
+The initial choice of a normalized Borel transversal uses the lattice
+fact in Section~5. The quotient map has local sections by discreteness,
+and a countable open cover with the first applicable section gives a
+Borel choice. The two estimates \eqref{poincare} and \eqref{lmr} then
+supply \eqref{input} independently of the direct integrability citation.
+Neither estimate involves the candidate function $\psi$ or its kernels.
+
+\page
+\sect{What can be verified in Lean}
+The written proof uses standard results on lattices. The formal proof
+starts from explicitly stated hypotheses. To see the precise boundary,
+read the theorem types as well as the axiom report.
+
+\lead{Route I}
+The input to \code{Suspension.fromDomain} is a bi-invariant measure
+and a normalized Borel cell with an equivariant selector, shortest
+words and the second moment \eqref{input}. From these data Lean
+constructs the probability space and the induced kernels, proves
+Theorem~\ref{main} and verifies Corollary~\ref{subgroup} by an
+injective block homomorphism, including the case $d=4$.
+
+\lead{Route II}
+Theorem \code{Lattice.wordMomentFromGap} constructs that cell from
+a normalized Borel transversal with its measure, the gap \eqref{poincare}
+and a word bound \eqref{lmr}. The latter is stated as the existence of
+words of the indicated length. Shortest words are then selected.
+Theorem \code{Lattice.allDimensions} combines this route with restriction.
+The existence of the initial geometric data for this lattice is external
+in both routes.
+
+\medskip
+\noindent\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}l@{}}
+\toprule
+Part of the proof & Selected declarations under \code{LEMA.LL}\\
+\midrule
+Two-list inequality & \code{Families.twoLists}, \code{Families.test}\\
+Real obstruction & \code{Radial.recurrence}, \code{Radial.onReal}\\
+Domain and averaging & \code{Suspension.translateLaw}, \code{Suspension.assemble}\\
+Induced kernels & \code{Induction.induced}, \code{Induction.symmetric}\\
+Counting transfer & \code{Induction.noCollision}, \code{Induction.transfer}\\
+Restriction & \code{Lattice.subgroup}, \code{Lattice.higherSum}\\
+Fej\'er means & \code{Lattice.fejerLower}, \code{Lattice.fejerSubgroup}\\
+Height and new cell & \code{Lattice.heightSquare}, \code{Lattice.nearCell}\\
+Word moment & \code{Lattice.pointwiseMoment}, \code{Lattice.fromSpectral}\\
+\bottomrule
+\end{tabular*}
+\par\medskip
+\lead{The scalar input}
+For Corollary~\ref{tails}, Lean takes $p_0(x)=e^{-ax}$ and $p_j(x)\ge0$
+for $x\ge0$ as hypotheses. It checks the comparison of the means and
+the divergence for any finite alteration. The Taylor calculation on
+page~9 and the operator-theoretic discussion are outside Lean.
+
+\lead{Reproduction}
+The accompanying proof package contains \code{PROOF.md}, a guide from
+each statement to its source, and \code{Check.lean}, which displays
+the main types and audits the declarations. Run
+\code{python3 verify.py} with Lean 4.30.0 and Git. The Mathlib revision
+starts with \code{c5ea00351c28}. The final test deliberately changes
+the coefficient $8$ in the scalar estimate behind \eqref{major} to $1$.
+A successful check requires Lean to reject that altered proof.
+\page
+\sect{Sources and research record}
+\lead{Attribution}
+The kernel criterion and the scalar construction of the means are due
+to Lai and Liu \cite{LL}. Our question is whether their two hypotheses
+can hold simultaneously on the integer group in dimension four.
+Theorem~\ref{main} gives a negative answer. Corollary~\ref{tails} is
+a consequence of that theorem and the signs of the coefficients.
+The argument for $d\ge5$ at the end of Section~8 is a deduction from
+\cite{LL,dLdS}. No claim of historical priority is made.
+
+\lead{Status}
+This preprint has not undergone independent peer review. It was prepared
+within LEMA (Laboratorio Eficiente de Matem\'atica Avanzada).
+AI tools assisted with mathematical exploration, the development of the
+arguments, formalization, testing and writing. The proof package allows
+readers to inspect the mathematical assumptions and reproduce the
+formal checks independently.
+
+\lead{Materials}
+\href{https://doi.org/10.5281/zenodo.25434177}{Zenodo record, doi:10.5281/zenodo.25434177}.
+\par\noindent Proof files and reader guide at \href{https://github.com/caresment-ai/LEMA-SL4}{\code{github.com/caresment-ai/LEMA-SL4}}.
+\par\noindent Article and accompanying notes under \href{https://creativecommons.org/licenses/by-nc-nd/4.0/}{CC BY-NC-ND 4.0}. This licence does not cover the software.
+
+\begin{thebibliography}{BFGM}
+\setlength{\itemsep}{6pt}
+\bibitem[BFGM]{BFGM} U. Bader, A. Furman, T. Gelander and N. Monod.
+\emph{Property (T) and rigidity for actions on Banach spaces}.
+\href{https://arxiv.org/abs/math/0506361v2}{arXiv:math/0506361v2}, pp.~33--34.
+\bibitem[dLdS]{dLdS} T. de Laat and M. de la Salle.
+\emph{Approximation properties for noncommutative $L^p$-spaces of high rank
+lattices and nonembeddability of expanders}.
+\href{https://arxiv.org/abs/1403.6415v3}{arXiv:1403.6415v3}.
+\bibitem[dS]{dS} M. de la Salle. \emph{Strong property (T) for higher rank lattices}.
+\href{https://arxiv.org/abs/1711.01900v4}{arXiv:1711.01900v4}.
+\bibitem[Jo]{Jo} P. Jolissaint.
+\emph{Proper cocycles and weak forms of amenability}.
+\href{https://arxiv.org/abs/1403.0207v6}{arXiv:1403.0207v6}.
+\bibitem[LL]{LL} X. Lai and S. Liu.
+\emph{Completely contractive approximation on noncommutative
+$L^p$-spaces of $\mathrm{SL}(3)$ lattices}.
+\href{https://hexagonmath.org/pdf/2612.04201v1}{Hexagon 2612.04201v1},
+pp.~8, 14, 18--24.
+\bibitem[LMR]{LMR} A. Lubotzky, S. Mozes and M. S. Raghunathan.
+\emph{The word and Riemannian metrics on lattices of semisimple groups}.
+\href{https://www.numdam.org/articles/10.1007/BF02698740/}{Publ. Math. IHES 91 (2000), 5--53}.
+\bibitem[Th]{Th} F. Thilmany. \emph{Lattices of minimal covolume in
+$\SL_n(\R)$}. \href{https://arxiv.org/abs/1705.09742v2}{arXiv:1705.09742v2}.
+\end{thebibliography}
+\end{document}

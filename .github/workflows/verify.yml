@@ -1,0 +1,35 @@
+name: Check all proofs
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      MATHLIB_NO_CACHE_ON_UPDATE: '1'
+    steps:
+      - name: Fetch this edition
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Check distributed files and exact arithmetic examples
+        run: |
+          sha256sum -c SHA256SUMS
+          python3 -B examples.py
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.30.0
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 3 -o lean.tar.zst https://github.com/leanprover/lean4/releases/download/v4.30.0/lean-4.30.0-linux.tar.zst
+          echo "4dad74141c2c119ca1aa626656be83b8e14238afba97271fd7bf1eb3f081b319  lean.tar.zst" | sha256sum --check --status
+          mkdir -p lema-lean
+          tar --zstd -xf lean.tar.zst -C lema-lean --strip-components=1
+          echo "$RUNNER_TEMP/lema-lean/bin" >> "$GITHUB_PATH"
+      - name: Compile every module, inspect axiom dependencies and run the negative test
+        run: python3 -B verify.py

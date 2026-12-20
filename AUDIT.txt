@@ -1,0 +1,346 @@
+Lean verification record for D026
+=================================
+
+Lean (version 4.30.0, x86_64-unknown-linux-gnu, commit d024af099ca4bf2c86f649261ebf59565dc8c622, Release)
+MATHLIB c5ea00351c28e24afc9f0f84379aa41082b1188f
+
+AUDIT_OK 38 273
+NEGATIVE_CONTROL_OK
+
+The two sections below reproduce the output of Check.lean in reading order.
+The eight types come first here. In the source the axiom queries come first.
+The assumptions in the types are part of the mathematical statement.
+See PROOF.md for the two sets of geometric inputs and for the scalar hypotheses.
+
+I. Types of the principal conclusions
+-------------------------------------
+
+@LEMA.LL.Suspension.fromDomain : ∀ {μ : MeasureTheory.Measure LEMA.LL.Thompson.G4} (d : LEMA.LL.Suspension.Domain μ)
+  [μ.IsMulLeftInvariant] [μ.IsMulRightInvariant] (l : LEMA.LL.Data LEMA.LL.Thompson.Z4),
+  ¬LEMA.LL.Radial.ExpBalls (l.l 1)
+@LEMA.LL.Suspension.fromDomainSum : ∀ {μ : MeasureTheory.Measure LEMA.LL.Thompson.G4} (d : LEMA.LL.Suspension.Domain μ)
+  [μ.IsMulLeftInvariant] [μ.IsMulRightInvariant] (l : LEMA.LL.Data LEMA.LL.Thompson.Z4) (a : ℝ),
+  0 ≤ a → ¬Summable fun g => Real.exp (-a * l.l 1 g)
+@LEMA.LL.Lattice.subgroup : ∀ {H : Type} [inst : Group H] {μ : MeasureTheory.Measure LEMA.LL.Thompson.G4}
+  [μ.IsMulLeftInvariant] [μ.IsMulRightInvariant] (D : LEMA.LL.Suspension.Domain μ) (i : LEMA.LL.Thompson.Z4 →* H),
+  Function.Injective ⇑i → ∀ (d : LEMA.LL.Data H), ¬LEMA.LL.Lattice.control (d.l 1)
+@LEMA.LL.Lattice.higherSum : ∀ {μ : MeasureTheory.Measure LEMA.LL.Thompson.G4} [μ.IsMulLeftInvariant]
+  [μ.IsMulRightInvariant] (D : LEMA.LL.Suspension.Domain μ) {n : ℕ},
+  4 ≤ n → ∀ (d : LEMA.LL.Data (LEMA.LL.Lattice.SLZ n)) (a : ℝ), 0 ≤ a → ¬Summable fun g => Real.exp (-a * d.l 1 g)
+@LEMA.LL.Lattice.wordMomentFromGap : ∀ {μ : MeasureTheory.Measure LEMA.LL.Thompson.G4} [μ.IsMulLeftInvariant]
+  (p : LEMA.LL.Lattice.Gauge) {D : Set LEMA.LL.Thompson.G4},
+  MeasurableSet D →
+    LEMA.LL.Lattice.transversal D →
+      μ D = 1 →
+        LEMA.LL.Lattice.spectralGap (μ.restrict D) →
+          LEMA.LL.Lattice.comparison p → Nonempty (LEMA.LL.Suspension.Domain μ)
+@LEMA.LL.Lattice.allDimensions : ∀ {μ : MeasureTheory.Measure LEMA.LL.Thompson.G4} [μ.IsMulLeftInvariant]
+  [μ.IsMulRightInvariant] (p : LEMA.LL.Lattice.Gauge) {D : Set LEMA.LL.Thompson.G4},
+  MeasurableSet D →
+    LEMA.LL.Lattice.transversal D →
+      μ D = 1 →
+        LEMA.LL.Lattice.spectralGap (μ.restrict D) →
+          LEMA.LL.Lattice.comparison p →
+            ∀ {n : ℕ},
+              4 ≤ n →
+                ∀ (l : LEMA.LL.Data (LEMA.LL.Lattice.SLZ n)),
+                  ¬LEMA.LL.Lattice.control (l.l 1) ∧ ∀ (a : ℝ), 0 ≤ a → ¬Summable fun g => Real.exp (-a * l.l 1 g)
+@LEMA.LL.Lattice.fejerSubgroup : ∀ {H : Type} [inst : Group H] {μ : MeasureTheory.Measure LEMA.LL.Thompson.G4}
+  [μ.IsMulLeftInvariant] [μ.IsMulRightInvariant] (D : LEMA.LL.Suspension.Domain μ) (i : LEMA.LL.Thompson.Z4 →* H),
+  Function.Injective ⇑i →
+    ∀ (d : LEMA.LL.Data H) (a : ℝ),
+      0 ≤ a →
+        ∀ (p : ℕ → ℝ → ℝ),
+          (∀ (x : ℝ), 0 ≤ x → p 0 x = Real.exp (-a * x)) →
+            (∀ (x : ℝ), 0 ≤ x → ∀ (j : ℕ), 0 ≤ p j x) →
+              ∀ (n : ℕ) (q : ℝ),
+                0 < q →
+                  ∀ (B : Finset H) (u : H → ℝ),
+                    (∀ g ∉ B, u g = LEMA.LL.Lattice.fejerMean p n (d.l 1 g)) → ¬Summable fun g => |u g| ^ q
+@LEMA.LL.Lattice.fejerNoTruncation : ∀ {μ : MeasureTheory.Measure LEMA.LL.Thompson.G4} [μ.IsMulLeftInvariant]
+  [μ.IsMulRightInvariant] (D : LEMA.LL.Suspension.Domain μ) {r : ℕ},
+  4 ≤ r →
+    ∀ (d : LEMA.LL.Data (LEMA.LL.Lattice.SLZ r)) (a : ℝ),
+      0 ≤ a →
+        ∀ (p : ℕ → ℝ → ℝ),
+          (∀ (x : ℝ), 0 ≤ x → p 0 x = Real.exp (-a * x)) →
+            (∀ (x : ℝ), 0 ≤ x → ∀ (j : ℕ), 0 ≤ p j x) →
+              ∀ (n : ℕ) (B : Finset (LEMA.LL.Lattice.SLZ r)),
+                ¬Summable fun g => if g ∈ B then 0 else LEMA.LL.Lattice.fejerMean p n (d.l 1 g)
+
+II. Axiom dependencies of the audited declarations
+--------------------------------------------------
+
+'LEMA.LL.Positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Positive.shifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Thompson.liftZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Shear.minor' does not depend on any axioms
+'LEMA.LL.Shear.gap' does not depend on any axioms
+'LEMA.LL.Shear.raw' depends on axioms: [propext, Quot.sound]
+'LEMA.LL.Shear.determinant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Shear.shear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Shear.realShear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Shear.indexTwo' depends on axioms: [propext]
+'LEMA.LL.Shear.indexThree' depends on axioms: [propext]
+'LEMA.LL.Shear.indexTail' depends on axioms: [propext]
+'LEMA.LL.Shear.quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Shear.quotientReal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Shear.entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Families.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Families.corr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Families.rotated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Families.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Families.half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Families.twoLists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Families.innerBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Families.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Families.lg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Families.fst' does not depend on any axioms
+'LEMA.LL.Families.snd' does not depend on any axioms
+'LEMA.LL.Families.D' does not depend on any axioms
+'LEMA.LL.Families.E' does not depend on any axioms
+'LEMA.LL.Families.product' depends on axioms: [propext]
+'LEMA.LL.Families.diffs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Families.parallel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Families.transverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Families.low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Families.point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Families.P' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Families.Q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Families.pointVal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Families.pairMat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Families.pairVal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Radial.quad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Radial.weakTriangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Radial.realLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Radial.ofLength' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Radial.sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Radial.J' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Radial.Jdet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Radial.Jorth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Radial.positiveConj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Radial.conjugate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Radial.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Radial.U' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Radial.H' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Radial.R' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Radial.swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Radial.A' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Radial.B' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Radial.quot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Radial.dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Radial.detQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Radial.detU' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Radial.detH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Radial.rotOrth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Radial.rotate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Radial.swapH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Radial.spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Radial.flipSign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Radial.quotientShear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Radial.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Radial.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Radial.rankIn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Radial.rankOut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Radial.scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Radial.L' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Radial.detL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Radial.cancelP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Radial.cancelQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Radial.acrossPQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Radial.smallL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Radial.planeIn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Radial.planeOut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Radial.amplify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Radial.noLog' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Radial.ExpBalls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Radial.ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Radial.rayInj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Radial.counting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Radial.finiteBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Radial.shrink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Radial.recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Radial.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Radial.onLattice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Radial.onReal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Radial.finiteSums' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Radial.notSummable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Induction.quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Induction.letterStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Induction.wordBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Induction.kernelBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Induction.firstMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Induction.pairMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Induction.tripleMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Induction.scoreSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Induction.countMean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Induction.L' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Induction.K' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Induction.invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Induction.equivariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Induction.averagePSD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Induction.averageDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Induction.induced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Induction.profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Induction.atGroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Induction.lengthFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Induction.rotateProfile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Induction.symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Induction.noCollision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Induction.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Induction.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Induction.divergence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Induction.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Induction.gapOrth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Induction.gapTr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Induction.gapEntry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Induction.integerGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Induction.angular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Induction.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Induction.smallRegion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Induction.record' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Induction.close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Induction.continuousClose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Induction.pairGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Induction.nearSelf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Induction.smallSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Induction.makeChart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Induction.lattice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Induction.productOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Induction.productCocycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Induction.changeAngle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Induction.discreteTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Induction.returns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Induction.integerOnly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Induction.noExponentialSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Suspension.coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Suspension.liftContinuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Suspension.orthL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Suspension.orthR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Suspension.entryBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Suspension.compactRot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Suspension.shiftLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Suspension.rotor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Suspension.mirror' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Suspension.mirrorVal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Suspension.mirrorTwice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Suspension.rotorVal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Suspension.commuteMirror' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Suspension.composeRotor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Suspension.act' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Suspension.angleForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Suspension.switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Suspension.changeSign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Suspension.changeBasis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Suspension.continuousRotor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Suspension.measurableAction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Suspension.compactOrbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Suspension.smallTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Suspension.boundedOnCompact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Suspension.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Suspension.costMul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Suspension.basicCocycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Suspension.basicFiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Suspension.measurableCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Suspension.moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Suspension.momentLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Suspension.momentMeasurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Suspension.uniformMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Suspension.recordBorel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Suspension.turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Suspension.turnLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Suspension.angularMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Suspension.reindex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Suspension.reindexLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Suspension.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Suspension.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Suspension.divergence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Suspension.cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Suspension.countableLattice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Suspension.fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Suspension.selectorMeasurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Suspension.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Suspension.decompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Suspension.reduceMeasurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Suspension.reduceShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Suspension.reduceId' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Suspension.reduceMul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Suspension.translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Suspension.probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Suspension.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Suspension.wordMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Suspension.fundamental' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Suspension.translateLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Suspension.ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Suspension.fromDomain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Suspension.fromDomainSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Lattice.control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Lattice.pull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Lattice.restrictCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Lattice.restrictSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Lattice.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Lattice.blockDet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Lattice.blockMul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Lattice.blockInj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Lattice.indices' depends on axioms: [propext, Quot.sound]
+'LEMA.LL.Lattice.embed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Lattice.embedInj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Lattice.subgroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Lattice.subgroupSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Lattice.higher' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Lattice.higherSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Lattice.region' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Lattice.height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Lattice.heightNonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Lattice.heightBorel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Lattice.heightLe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Lattice.heightShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Lattice.heightRight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Lattice.heightDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Lattice.rawFiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Lattice.rawMeasurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Lattice.rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Lattice.repBorel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Lattice.repShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Lattice.repId' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Lattice.enumerateLattice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Lattice.nearCell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Lattice.osc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Lattice.invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Lattice.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Lattice.clip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Lattice.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Lattice.cutBorel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Lattice.cutBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Lattice.oscMeasurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Lattice.cutMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Lattice.cutEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Lattice.oscIntegrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Lattice.heightSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Lattice.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Lattice.shortest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Lattice.repIn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Lattice.ambientBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Lattice.squareBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Lattice.pointwiseMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Lattice.domainOfHeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Lattice.isCell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Lattice.improveCell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Lattice.squareIntegrableLattice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Lattice.byGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Lattice.allOrders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Lattice.spectralGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Lattice.pairEstimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Lattice.gapOfSpectral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Lattice.transversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Lattice.selectCell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Lattice.fromSpectral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Lattice.wordMomentFromGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Lattice.allDimensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Lattice.fejerMean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Lattice.fejerLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Lattice.signedExample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Lattice.divergentTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Lattice.fejerSubgroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LEMA.LL.Lattice.fejerNoTruncation' depends on axioms: [propext, Classical.choice, Quot.sound]
